@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishola Daniel | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    @media (max-width: 640px) { .hero-text { font-size: 1.75rem; } }
+    @media (min-width: 641px) and (max-width: 1024px) { .hero-text { font-size: 2.25rem; } }
+    @media (min-width: 1025px) { .hero-text { font-size: 3rem; } }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeUp { animation: fadeInUp 1s ease-out; }
+
+    @keyframes spinBorder {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { box-shadow: 0 0 40px 10px rgba(34, 197, 94, 0.5); }
+      50% { box-shadow: 0 0 60px 20px rgba(34, 197, 94, 0.7); }
+    }
+
+    .glow-ring {
+      position: relative;
+      display: inline-block;
+      animation: pulseHalo 3s ease-in-out infinite;
+    }
+
+    .glow-ring::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 9999px;
+      background: conic-gradient(#22c55e, #86efac, #22c55e);
+      z-index: 0;
+      animation: spinBorder 6s linear infinite;
+      filter: blur(5px);
+    }
+
+    .glow-ring img {
+      position: relative;
+      z-index: 1;
+      border-radius: 9999px;
+    }
+
+    /* Watermark */
+    .watermark {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      opacity: 0.2;
+      font-size: 0.875rem;
+      z-index: 50;
+      pointer-events: none;
+      color: #22c55e;
+      font-weight: bold;
+    }
+
+    /* Secret Dashboard Button - Hidden by default */
+    #secretDashBtn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+      z-index: 100;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #secretDashBtn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.6);
+    }
+
+    #secretDashBtn i {
+      color: white;
+      font-size: 28px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      #secretDashBtn {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        left: 15px;
+      }
+      #secretDashBtn i {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+  <header class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+    <nav class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-xl font-bold text-green-600">Ishola Daniel</h1>
+      <ul class="hidden md:flex space-x-6 font-medium">
+        <li><a href="#home" class="hover:text-green-500 transition">Home</a></li>
+        <li><a href="#about" class="hover:text-green-500 transition">About</a></li>
+        <li><a href="#projects" class="hover:text-green-500 transition">Projects</a></li>
+        <li><a href="#contact" class="hover:text-green-500 transition">Contact</a></li>
+        <li><a href="https://www.youtube.com/@IsholaDaniel-e8n" target="_blank" class="hover:text-red-500 transition flex items-center gap-1"><i class="ph ph-youtube-logo text-xl"></i> YouTube</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden text-2xl text-green-600">&#9776;</button>
+    </nav>
+  </header>
+
+  <div id="mobileMenu" class="hidden bg-white shadow-md fixed top-16 left-0 right-0 z-40 md:hidden">
+    <ul class="flex flex-col text-center space-y-3 py-4">
+      <li><a href="#home" class="hover:text-green-500">Home</a></li>
+      <li><a href="#about" class="hover:text-green-500">About</a></li>
+      <li><a href="#projects" class="hover:text-green-500">Projects</a></li>
+      <li><a href="#contact" class="hover:text-green-500">Contact</a></li>
+      <li><a href="https://www.youtube.com/@IsholaDaniel-e8n" target="_blank" class="hover:text-red-500">YouTube</a></li>
+    </ul>
+  </div>
+
+  <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-24 bg-gradient-to-r from-green-400 to-green-600 text-white">
+    
+    <div class="glow-ring mb-6 animate-fadeUp">
+      <img src="Daniel.jpg" alt="Profile Photo"
+           class="w-48 h-48 md:w-64 md:h-64 border-4 border-white shadow-2xl object-cover mx-auto transform hover:scale-105 transition duration-500">
+    </div>
+
+    <h2 class="hero-text font-bold animate-fadeUp">Hi, I'm <span class="text-yellow-200">Ishola Daniel</span> 👋</h2>
+    <p class="mt-4 text-lg md:text-xl animate-fadeUp">A Passionate Web Developer | Frontend Engineer | Creative Designer</p>
+    <a href="#projects" class="mt-6 px-6 py-3 bg-white text-green-600 font-semibold rounded-full shadow hover:bg-gray-100 transition transform hover:scale-105 animate-fadeUp inline-block">
+      View My Work
+    </a>
+
+    <div class="flex space-x-6 mt-8 animate-fadeUp">
+      <a href="https://wa.me/2347076775955" target="_blank" class="text-white hover:text-green-200 text-3xl transition"><i class="ph ph-whatsapp-logo"></i></a>
+      <a href="https://www.facebook.com/isholaifeoluwa01" target="_blank" class="text-white hover:text-green-200 text-3xl transition"><i class="ph ph-facebook-logo"></i></a>
+      <a href="https://www.youtube.com/@IsholaDaniel-e8n" target="_blank" class="text-white hover:text-red-400 text-3xl transition"><i class="ph ph-youtube-logo"></i></a>
+      <a href="mailto:isholadan55@gmail.com" class="text-white hover:text-green-200 text-3xl transition"><i class="ph ph-envelope-simple"></i></a>
+    </div>
+  </section>
+
+  <section id="about" class="py-20 container mx-auto px-4">
+    <h3 class="text-3xl font-bold text-center mb-8 text-green-600">About Me</h3>
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <img src="Dan2.jpg" alt="Profile" class="rounded-2xl shadow-lg transform hover:scale-105 transition duration-500">
+      <p class="text-lg leading-relaxed animate-fadeUp">
+        I'm a web developer who creates responsive and dynamic websites using modern technologies like <b>HTML</b>, <b>Tailwind CSS</b>, <b>JavaScript</b>, and <b>TypeScript</b>. 
+        I love designing sleek, user-friendly interfaces and making websites come alive with animations and interactivity.
+      </p>
+    </div>
+  </section>
+
+  <section id="projects" class="py-20 bg-gray-50">
+    <h3 class="text-3xl font-bold text-center mb-8 text-green-600">Projects</h3>
+    <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 px-4">
+      <div class="bg-white shadow-lg rounded-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+        <img src="https://via.placeholder.com/300x200" alt="Project" class="w-full">
+        <div class="p-4">
+          <h4 class="font-semibold text-xl">Portfolio Website</h4>
+          <p class="mt-2 text-gray-600">A personal portfolio built with Tailwind and TypeScript.</p>
+        </div>
+      </div>
+      <div class="bg-white shadow-lg rounded-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+        <img src="reward wheel.png" alt="Project" class="w-full">
+        <div class="p-4">
+          <h4 class="font-semibold text-xl">Reward Wheel Game</h4>
+          <p class="mt-2 text-gray-600">An interactive reward wheel built with HTML, CSS, and JS.</p>
+        </div>
+      </div>
+      <div class="bg-white shadow-lg rounded-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+        <img src="dashboard.png" alt="Project" class="w-full">
+        <div class="p-4">
+          <h4 class="font-semibold text-xl">Web3 Dashboard</h4>
+          <p class="mt-2 text-gray-600">A simple Web3 dashboard interface using Tailwind and JS.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto mt-16 px-4 text-center">
+      <h4 class="text-2xl font-semibold text-green-600 mb-4">Featured YouTube Video</h4>
+      <div class="aspect-w-16 aspect-h-9 max-w-3xl mx-auto rounded-xl overflow-hidden shadow-lg">
+        <iframe class="w-full h-64 md:h-96" src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                title="YouTube video" frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 container mx-auto px-4">
+    <h3 class="text-3xl font-bold text-center mb-8 text-green-600">Contact Me</h3>
+    <form id="contactForm" class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow-lg animate-fadeUp">
+      <input type="text" placeholder="Your Name" class="w-full mb-4 p-3 border rounded-lg" required>
+      <input type="email" placeholder="Your Email" class="w-full mb-4 p-3 border rounded-lg" required>
+      <textarea placeholder="Your Message" class="w-full mb-4 p-3 border rounded-lg h-32" required></textarea>
+      <button type="submit" class="w-full bg-green-600 text-white p-3 rounded-lg hover:bg-green-700 transition transform hover:scale-105">Send Message</button>
+    </form>
+  </section>
+
+  <footer class="bg-gray-800 text-white text-center py-6">
+    <div class="flex justify-center space-x-6 mb-3">
+      <a href="https://wa.me/2347076775955" target="_blank" class="text-white hover:text-green-400 text-2xl"><i class="ph ph-whatsapp-logo"></i></a>
+      <a href="https://www.facebook.com/isholaifeoluwa01" target="_blank" class="text-white hover:text-green-400 text-2xl"><i class="ph ph-facebook-logo"></i></a>
+      <a href="https://www.youtube.com/@IsholaDaniel-e8n" target="_blank" class="text-white hover:text-red-500 text-2xl"><i class="ph ph-youtube-logo"></i></a>
+      <a href="mailto:isholadan55@gmail.com" class="text-white hover:text-green-400 text-2xl"><i class="ph ph-envelope-simple"></i></a>
+    </div>
+    <p>© 2025 Ishola Daniel. All rights reserved.</p>
+  </footer>
+
+  <div class="watermark">© Ishola Daniel</div>
+
+  <!-- SECRET DASHBOARD BUTTON (Triple-tap watermark to reveal) -->
+  <button id="secretDashBtn" onclick="window.location.href='dashboard.html'">
+    <i class="ph-fill ph-chart-line"></i>
+  </button>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const form = document.getElementById('contactForm');
+
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.querySelector('input[type="text"]').value;
+      const email = form.querySelector('input[type="email"]').value;
+      const message = form.querySelector('textarea').value;
+      const whatsappMessage = `*New Contact Form Message*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Message:* ${encodeURIComponent(message)}`;
+      window.open(`https://wa.me/2347076775955?text=${whatsappMessage}`, '_blank');
+      form.reset();
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        document.querySelector(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // SECRET ACCESS METHODS
+    // Method 1: Desktop - Ctrl + Shift + D
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+        e.preventDefault();
+        window.location.href = 'dashboard.html';
+      }
+    });
+
+    // Method 2: Mobile & Desktop - Triple tap the watermark to reveal dashboard button
+    let tapCount = 0;
+    let tapTimer = null;
+    const watermark = document.querySelector('.watermark');
+    const secretBtn = document.getElementById('secretDashBtn');
+
+    watermark.style.pointerEvents = 'auto';
+    watermark.style.cursor = 'pointer';
+    
+    watermark.addEventListener('click', () => {
+      tapCount++;
+      
+      if (tapCount === 1) {
+        tapTimer = setTimeout(() => {
+          tapCount = 0;
+        }, 2000); // Reset after 2 seconds
+      }
+      
+      if (tapCount === 3) {
+        clearTimeout(tapTimer);
+        tapCount = 0;
+        
+        // Show the dashboard button
+        secretBtn.style.display = 'flex';
+        
+        // Vibrate if supported (mobile)
+        if (navigator.vibrate) {
+          navigator.vibrate([100, 50, 100]);
+        }
+        
+        // Hide after 10 seconds
+        setTimeout(() => {
+          secretBtn.style.display = 'none';
+        }, 10000);
+      }
+    });
+
+    // Method 3: Direct URL - Type "?admin" at the end of URL
+    if (window.location.search === '?admin') {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+
+  <!-- ANALYTICS TRACKING SYSTEM -->
+  <script>
+    // Get stats from localStorage
+    function getStats() {
+      try {
+        const saved = localStorage.getItem('portfolio-stats');
+        return saved ? JSON.parse(saved) : {
+          websiteClicks: 0, 
+          whatsappClicks: 0, 
+          youtubeClicks: 0, 
+          emailClicks: 0, 
+          facebookClicks: 0, 
+          activityLog: []
+        };
+      } catch (error) {
+        return {
+          websiteClicks: 0, 
+          whatsappClicks: 0, 
+          youtubeClicks: 0, 
+          emailClicks: 0, 
+          facebookClicks: 0, 
+          activityLog: []
+        };
+      }
+    }
+
+    // Save stats to localStorage
+    function saveStats(stats) {
+      try {
+        localStorage.setItem('portfolio-stats', JSON.stringify(stats));
+      } catch (error) {
+        console.error('Error saving stats:', error);
+      }
+    }
+
+    // Track website visit
+    function trackWebsiteVisit() {
+      const stats = getStats();
+      stats.websiteClicks++;
+      stats.activityLog.push({
+        type: 'website',
+        message: 'New visitor opened the portfolio',
+        time: new Date().toISOString()
+      });
+      
+      // Keep only last 100 activities to prevent storage overflow
+      if (stats.activityLog.length > 100) {
+        stats.activityLog = stats.activityLog.slice(-100);
+      }
+      
+      saveStats(stats);
+    }
+
+    // Track link clicks
+    function trackClick(type, name) {
+      const stats = getStats();
+      stats[type + 'Clicks']++;
+      stats.activityLog.push({
+        type: type,
+        message: `User clicked ${name} link`,
+        time: new Date().toISOString()
+      });
+      
+      // Keep only last 100 activities
+      if (stats.activityLog.length > 100) {
+        stats.activityLog = stats.activityLog.slice(-100);
+      }
+      
+      saveStats(stats);
+    }
+
+    // Track on page load
+    trackWebsiteVisit();
+
+    // Add tracking to all social links
+    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+      link.addEventListener('click', () => trackClick('whatsapp', 'WhatsApp'));
+    });
+    
+    document.querySelectorAll('a[href*="youtube"]').forEach(link => {
+      link.addEventListener('click', () => trackClick('youtube', 'YouTube'));
+    });
+    
+    document.querySelectorAll('a[href*="mailto"]').forEach(link => {
+      link.addEventListener('click', () => trackClick('email', 'Email'));
+    });
+    
+    document.querySelectorAll('a[href*="facebook"]').forEach(link => {
+      link.addEventListener('click', () => trackClick('facebook', 'Facebook'));
+    });
+  </script>
+</body>
+  </html>
